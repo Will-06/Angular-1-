@@ -1,0 +1,108 @@
+/* ===== FOOTER base ===== */
+footer {
+  padding: 2rem 1rem;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  animation: fadeUp 1s ease forwards;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Animación elegante */
+@keyframes fadeUp {
+  0% {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+footer p {
+  font-size: 0.95rem;
+  margin: 0;
+  color: inherit;
+}
+
+/* NAV del footer */
+footer nav {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+footer nav a {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: inherit;
+  transition: color 0.3s ease, transform 0.3s ease;
+  position: relative;
+  padding-bottom: 0.2rem;
+}
+
+/* Línea minimalista en hover */
+footer nav a::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 2px;
+  background: #3ff5b8; /* mismo acento que header/home */
+  transition: width 0.3s ease;
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  border-radius: 2px;
+}
+
+footer nav a:hover {
+  transform: translateY(-2px);
+  color: #3ff5b8;
+}
+
+footer nav a:hover::after {
+  width: 100%;
+}
+
+/* ===== Modo oscuro ===== */
+@media (prefers-color-scheme: dark) {
+  footer {
+    background: #0d0d0d;
+    color: #f5f5f5;
+  }
+  footer nav a {
+    color: #f5f5f5;
+  }
+}
+
+/* ===== Modo claro ===== */
+@media (prefers-color-scheme: light) {
+  footer {
+    background: #ffffff;
+    color: #222222;
+  }
+  footer nav a {
+    color: #222222;
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  footer nav {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  footer p {
+    font-size: 0.85rem;
+  }
+}

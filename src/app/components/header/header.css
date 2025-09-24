@@ -1,0 +1,93 @@
+/* ===== HEADER moderno y responsivo ===== */
+header {
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  animation: fadeDown 0.8s ease forwards;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Animación elegante de entrada */
+@keyframes fadeDown {
+  0% {
+    transform: translateY(-80%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* LINKS */
+nav a {
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.05rem;
+  position: relative;
+  padding: 0.3rem 0;
+  transition: color 0.3s ease, transform 0.3s ease;
+  letter-spacing: 0.5px;
+  color: inherit;
+}
+
+/* Línea minimalista bajo el link */
+nav a::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 2px;
+  background: #3ff5b8;
+  transition: width 0.3s ease;
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  border-radius: 2px;
+}
+
+/* Hover */
+nav a:hover {
+  color: #3ff5b8;
+  transform: translateY(-2px);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ===== Modo oscuro ===== */
+@media (prefers-color-scheme: dark) {
+  header {
+    background: rgba(17, 17, 17, 0.85);
+    color: #eaeaea;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ===== Modo claro ===== */
+@media (prefers-color-scheme: light) {
+  header {
+    background: rgba(255, 255, 255, 0.85);
+    color: #222222;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  nav {
+    gap: 1rem;
+  }
+}
